@@ -4,12 +4,14 @@ from __future__ import annotations
 import json
 import logging
 import os
+import sys
 import threading
 from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-ROOT = Path(__file__).resolve().parent.parent
+# PyInstaller 打包后 __file__ 在临时目录，数据文件应存放在 exe 同级目录
+ROOT = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.json"
 CACHE_DIR = ROOT / "cache"
 

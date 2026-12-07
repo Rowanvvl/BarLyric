@@ -27,7 +27,43 @@ FRAME_MS, CHECK_MS = 33, 1500
 
 # 菜单命令 ID
 (CMD_TOGGLE, CMD_PREV, CMD_NEXT, CMD_EARLIER, CMD_LATER, CMD_TRANS, CMD_WIDER, CMD_NARROWER,
- CMD_LEFT, CMD_RIGHT, CMD_RELOAD, CMD_CONFIG, CMD_RELOAD_CFG, CMD_QUIT, CMD_HIDE_PAUSED) = range(100, 115)
+ CMD_LEFT, CMD_RIGHT, CMD_RELOAD, CMD_CONFIG, CMD_RELOAD_CFG, CMD_AUTOSTART, CMD_QUIT,
+ CMD_HIDE_PAUSED) = range(100, 116)
+
+_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+_RUN_NAME = "TaskbarLyrics"
+
+
+def _autostart_cmd() -> str:
+    if getattr(sys, "frozen", False):
+        return f'"{sys.executable}"'
+    pyw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
+    exe = pyw if os.path.exists(pyw) else sys.executable
+    main_py = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "main.py"))
+    return f'"{exe}" "{main_py}"'
+
+
+def _get_autostart() -> bool:
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RUN_KEY) as k:
+            winreg.QueryValueEx(k, _RUN_NAME)
+            return True
+    except OSError:
+        return False
+
+
+def _set_autostart(enable: bool) -> None:
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
+            if enable:
+                winreg.SetValueEx(k, _RUN_NAME, 0, winreg.REG_SZ, _autostart_cmd())
+            else:
+                try:
+                    winreg.DeleteValue(k, _RUN_NAME)
+                except FileNotFoundError:
+                    pass
+    except OSError as e:
+        log.warning("设置开机自启失败: %s", e)
 
 
 def _parse_color(v: str, default: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -355,6 +391,7 @@ class App:
         add(CMD_RELOAD, "重新搜索歌词", grayed=not track)
         add(CMD_CONFIG, "打开配置文件")
         add(CMD_RELOAD_CFG, "刷新配置")
+        add(CMD_AUTOSTART, "开机自启", checked=_get_autostart())
         add(CMD_QUIT, "退出")
 
         pt = W.POINT()
@@ -403,6 +440,8 @@ class App:
             if cfg.reload():
                 self._apply_config()
                 self._check_bar()
+        elif cmd == CMD_AUTOSTART:
+            _set_autostart(not _get_autostart())
         elif cmd == CMD_QUIT:
             w.PostMessageW(self.main_hwnd, w.WM_CLOSE, 0, 0)
         self.last_frame_sig = None
