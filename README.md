@@ -1,6 +1,8 @@
 # 任务栏歌词 (lockmuto)
-![Uploading image.png…]()
+
 极简的 Windows 11 任务栏歌词工具：将 QQ音乐、网易云音乐、Spotify 等播放器当前播放的歌词，**直接嵌入**显示在 Win11 任务栏左侧的空白区域里。
+
+![任务栏歌词预览](assets/preview.jpg)
 
 - **自动适配主流音乐软件**：优先通过 Windows SMTC（系统媒体控制）读取 QQ音乐、Spotify 等播放器；对未开启 SMTC 的网易云音乐 3.x 客户端，自动通过解码本地 `cloudmusic.elog` 实时同步曲目与进度，并按歌曲 ID 精准拉取歌词。
 - **自动跟随正在播放的软件**：同时开着多个播放器时，哪个在播放就自动切到哪个。
