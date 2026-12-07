@@ -1,4 +1,4 @@
-# 任务栏歌词 (lockmuto)
+# BarLyric
 
 极简的 Windows 11 任务栏歌词工具：将 QQ音乐、网易云音乐、Spotify 等播放器当前播放的歌词，**直接嵌入**显示在 Win11 任务栏左侧的空白区域里。
 
@@ -15,7 +15,7 @@
 
 ### 方式一：直接下载 `.exe`（推荐，免 Python 环境）
 
-前往 [Releases 页面](https://github.com/Rowanvvl/lockmuto/releases/latest) 下载 `TaskbarLyrics.exe`，放到任意文件夹后双击运行即可：
+前往 [Releases 页面](https://github.com/Rowanvvl/BarLyric/releases/latest) 下载 `BarLyric.exe`，放到任意文件夹后双击运行即可：
 
 - 首次运行会在同级目录自动生成 `config.json`、`cache/` 和 `logs/`。
 - 右键任务栏上的歌词即可设置「开机自启」、调整位置/偏移、打开或刷新配置、退出程序。

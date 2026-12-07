@@ -29,20 +29,20 @@ jobs:
       - name: Run tests
         run: pytest -q tests
 
-      - name: Build TaskbarLyrics.exe
+      - name: Build BarLyric.exe
         run: |
-          pyinstaller --noconfirm --clean --onefile --windowed --name TaskbarLyrics --collect-all winrt main.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name BarLyric --collect-all winrt main.py
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/TaskbarLyrics.exe
+          files: dist/BarLyric.exe
           generate_release_notes: true
           body: |
-            ### 极简 Win11 任务栏歌词（免 Python 环境版）
+            ### BarLyric — 极简 Win11 任务栏歌词（免 Python 环境版）
 
-            下载下方 `TaskbarLyrics.exe`，放到任意文件夹后双击运行即可：
+            下载下方 `BarLyric.exe`，放到任意文件夹后双击运行即可：
             - 自动适配 **QQ音乐 / 网易云音乐 3.x / Spotify** 等主流播放器，哪个在播放就自动切到哪个
             - 直接嵌入 Win11 任务栏左侧空白区，支持深浅色主题、双行翻译、换行动画、超长滚动
             - 右键歌词可控制播放、调整位置/偏移、打开/刷新配置、设置开机自启或退出
